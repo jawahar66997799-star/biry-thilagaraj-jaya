@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTP Verification</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef2f3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin:0;
+}
+.box {
+  background: white;
+  padding: 25px;
+  width: 90%;
+  max-width: 350px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  text-align: center;
+}
+input, button {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+button {
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.error {
+  color: red;
+  display: none;
+  margin-top: 10px;
+}
+.info {
+  white-space: pre-line;
+  margin-bottom: 12px;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>OTP Verification</h2>
+  <p class="info" id="info"></p>
+  <input id="otp" placeholder="Enter OTP">
+  <button onclick="verifyOTP()">Verify OTP</button>
+  <div class="error" id="error">Wrong OTP, try again</div>
+</div>
+
+<script>
+// MANUAL OTP you send to users
+const MANUAL_OTP = "6699";
+
+// Get stored user info
+const name = localStorage.getItem("userName");
+const phone = localStorage.getItem("userPhone");
+
+// If no user info, go back to first page
+if(!name || !phone){
+  window.location.href = "index.html";
+}
+
+// Show user info with line breaks
+document.getElementById("info").innerText = "Hello " + name + "\nPhone: " + phone;
+
+function verifyOTP(){
+  const entered = document.getElementById("otp").value.trim();
+
+  if(entered === MANUAL_OTP){
+    window.location.href = "success.html";
+  } else {
+    document.getElementById("error").style.display = "block";
+  }
+}
+</script>
+
+</body>
+</html>
